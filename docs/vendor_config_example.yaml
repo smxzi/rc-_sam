@@ -1,0 +1,39 @@
+# 供应商配置示例
+# 
+# 两种使用模式：
+# 1. 完全透传：业务系统直接在提交任务时指定完整的 url + headers + body（无需配置文件）
+# 2. 配置驱动：引用此文件中的 vendor 配置，自动合并 default_headers
+
+vendors:
+  # 广告系统 A - 用于用户注册转化通知
+  ad_system_a:
+    description: "第三方广告追踪系统"
+    default_headers:
+      Content-Type: "application/json"
+      X-Api-Key: "${AD_SYSTEM_A_KEY}"   # 从环境变量读取
+    # 示例提交（完全透传模式）：
+    # POST /tasks
+    # {
+    #   "target_url": "https://api.vendor-a.com/conversions",
+    #   "headers": {"Content-Type": "application/json", "X-Api-Key": "actual_key"},
+    #   "body": "{\"event\": \"registration\", \"user_id\": \"u_001\"}"
+    # }
+
+  # CRM 系统 - 付款成功后更新联系人状态
+  crm_system:
+    description: "内部 CRM 系统"
+    default_headers:
+      Authorization: "Bearer ${CRM_TOKEN}"
+      Content-Type: "application/x-www-form-urlencoded"
+
+  # 库存系统 - 购买商品后触发库存变更
+  inventory_system:
+    description: "库存管理系统"
+    default_headers:
+      Content-Type: "application/json"
+      X-Service-Key: "${INVENTORY_KEY}"
+
+# 全局默认配置
+defaults:
+  max_attempts: 5
+  timeout_seconds: 30
